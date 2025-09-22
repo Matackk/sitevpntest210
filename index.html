@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide d'utilisation</title>
+    <style>
+        :root {
+            --bg: #1B2B38;
+            --card: #1b2e3b;
+            --card-hi: #213a49;
+            --stroke: #2a4556;
+            --text: #eaf3f9;
+            --muted: #c5d1db;
+            --icon-bg: #2a3f4d;
+            --icon: #d9e9f9;
+            --radius: 18px;
+            --shadow: 0 12px 30px rgba(0,0,0,.28);
+            --hover: rgba(255,255,255,.04);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            background-color: #1B2B38;
+            color: var(--text);
+            line-height: 1.5;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .wrap { width: 100%; max-width: 520px; margin: 0 auto; }
+        header { display: flex; justify-content: center; margin-bottom: 24px; }
+        header img { height: 60px; object-fit: contain; }
+
+        .list { display: grid; gap: 14px; position: relative; }
+
+        /* arrière-plan lumineux supprimé */
+
+        .card {
+            background: linear-gradient(to bottom, var(--card), var(--card-hi));
+            border-radius: var(--radius);
+            border: 1px solid var(--stroke);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .head {
+            display: flex; align-items: center; width: 100%;
+            padding: 16px; background: transparent; border: none;
+            cursor: pointer; color: inherit; text-align: left; gap: 12px;
+        }
+
+        .head:hover { background: var(--hover); }
+        .icon { 
+            width: 40px; height: 40px; background: var(--icon-bg); border-radius: 10px;
+            border: 1px solid var(--stroke); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .icon svg { 
+            width: 22px; height: 22px; 
+            stroke: var(--icon); stroke-width: 1.8; 
+            fill: none;
+        }
+        .title { font-weight: 800; font-size: 16px; flex-grow: 1; }
+        .chev { width: 24px; height: 24px; transition: transform 0.3s ease; }
+        .chev svg { width: 100%; height: 100%; stroke: var(--muted); stroke-width: 2; }
+        .card.open .chev { transform: rotate(90deg); }
+        .content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; border-top: 1px solid transparent; }
+        .card.open .content { border-top-color: var(--stroke); background: linear-gradient(to bottom, rgba(255,255,255,0.02), transparent); }
+        .inner { padding: 0 16px 16px 68px; color: var(--text); }
+        p { margin-bottom: 10px; }
+        .step { font-weight: 700; text-decoration: underline; margin: 12px 0; display: block; }
+        a { color: #cfe7ff; text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <img src="header.png" alt="Logo" class="brand">
+        </header>
+
+        <div class="list">
+            <!-- Carte 1 - VPN -->
+            <section class="card">
+                <button class="head" aria-expanded="false" aria-controls="panel-1" id="btn-1">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                    </div>
+                    <span class="title">VPN : aide et conseil</span>
+                    <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+                </button>
+                <div class="content" id="panel-1">
+                    <div class="inner">
+                        <span class="step">Étape 1 : Choisissez un VPN gratuit réputé.</span>
+                        <p>Nous vous recommandons plusieurs VPN gratuits tels que <a href="https://hola.org" target="_blank" rel="noopener">HolaVPN</a>, TunnelBear…</p>
+                        <span class="step">Étape 2 : Téléchargez et installez l'application.</span>
+                        <p>Visitez le site du VPN choisi, téléchargez puis installez l'extension ou l'appli sur votre appareil.</p>
+                        <span class="step">Étape 3 : Inscrivez-vous et connectez-vous.</span>
+                        <p>Créez un compte gratuit à l'aide d'une adresse e-mail valide, puis connectez-vous.</p>
+                        <span class="step">Étape 4 : Sélectionnez un serveur et connectez-vous.</span>
+                        <p>Choisissez un serveur (de préférence situé en Norvège), puis cliquez pour établir la connexion.</p>
+                        <p>C'est tout ! Vous êtes maintenant connecté via un VPN et votre navigation est sécurisée et anonyme.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Carte 2 - Inscription -->
+            <section class="card" id="inscription">
+                <button class="head" aria-expanded="false" aria-controls="panel-2" id="btn-2">
+                    <div class="icon">
+                        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                    <span class="title">Comment s'inscrire ?</span>
+                    <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+                </button>
+                <div class="content" id="panel-2">
+                    <div class="inner">
+                        <span class="step">Étape 1 :</span>
+                        <p>Rendez-vous sur le site : <a href="https://stake.bet/?c=b7de45ae56" target="_blank" rel="noopener">Stake.bet</a> puis cliquez sur « S'inscrire » ou « Créer un compte ».</p>
+                        <span class="step">Étape 2 :</span>
+                        <p>Remplissez le formulaire d'inscription (adresse e-mail, mot de passe, nom d'utilisateur…).</p>
+                        <span class="step">Étape 3 :</span>
+                        <p>Vérifiez votre adresse e-mail via le lien de confirmation envoyé par Stake.</p>
+                        <p>Bonne chance ! Si vous souhaitez profiter d'un bonus de 30 € ou 200 %, retournez au menu principal et cliquez sur « Accéder aux bonus ».</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Carte 3 - Dépôt -->
+            <section class="card">
+                <button class="head" aria-expanded="false" aria-controls="panel-3" id="btn-3">
+                    <div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M8 12h8m-4-4v8"></path></svg></div>
+                    <span class="title">Comment déposer sur Stake ?</span>
+                    <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+                </button>
+                <div class="content" id="panel-3">
+                    <div class="inner">
+                        <span class="step">Étape 1 : Accédez à votre compte</span>
+                        <p>Connectez-vous à votre compte en utilisant vos identifiants (adresse e-mail et mot de passe).
+                        Si vous n'avez pas encore de compte, voici un <a href="#inscription">Tutoriel</a> pour en créer un.
+                        Une fois connecté, cliquez sur "Portefeuille", en haut au centre de votre écran.</p>
+
+                        <span class="step">Étape 2 : Choisissez la méthode de dépôt</span>
+                        <p>- Cryptomonnaie : copiez l'adresse de dépôt ou scannez le code QR fourni par Stake, puis transférez les fonds depuis votre portefeuille de cryptomonnaie.</p>
+                        <p>- Carte de crédit/débit : vous devrez passer par Moonpay. Suivez les instructions affichées sur le site de Moonpay.</p>
+
+                        <span class="step">Étape 3 : Confirmez le dépôt</span>
+                        <p>Une fois la transaction confirmée, les fonds seront crédités sur votre compte.
+                        Remarque : Les délais de traitement peuvent varier selon la méthode choisie, alors soyez patient si la transaction prend un peu de temps.
+                        Si vous rencontrez des problèmes ou avez des questions, n’hésitez pas à contacter le support client de Stake pour obtenir de l’aide.</p>
+
+                        <p>Et voilà ! Vous savez désormais comment déposer des fonds sur Stake en 3 étapes simples.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Carte 4 - Retrait -->
+            <section class="card">
+                <button class="head" aria-expanded="false" aria-controls="panel-4" id="btn-4">
+                    <div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M12 6v4m-3 4h6"></path></svg></div>
+                    <span class="title">Comment retirer sur Stake ?</span>
+                    <div class="chev"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></div>
+                </button>
+                <div class="content" id="panel-4">
+                    <div class="inner">
+                        <span class="step">Étape 1 : Accédez à votre compte</span>
+                        <p>Connectez-vous puis ouvrez « Portefeuille ».</p>
+                        <span class="step">Étape 2 : Choisissez la balance à retirer</span>
+                        <p>Dans « Retirer », sélectionnez la balance et indiquez l'adresse correspondant à la cryptomonnaie (BTC, ETH, LTC…).</p>
+                        <span class="step">Étape 3 : Confirmez le retrait</span>
+                        <p>Vérifiez l'adresse, entrez le montant et validez.</p>
+                        <p>La transaction devrait apparaître dans votre portefeuille crypto sous 5 à 10 minutes. Bien joué !</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const accordions = document.querySelectorAll('.head');
+            const cards = document.querySelectorAll('.card');
+
+            let resizeObserver;
+            if ('ResizeObserver' in window) {
+                resizeObserver = new ResizeObserver(entries => {
+                    entries.forEach(entry => {
+                        const panel = entry.target;
+                        if (panel.classList.contains('content') && panel.style.maxHeight !== '0px') {
+                            panel.style.maxHeight = panel.scrollHeight + 'px';
+                        }
+                    });
+                });
+            }
+
+            function closeAllExcept(exceptCard = null) {
+                cards.forEach(otherCard => {
+                    if (otherCard !== exceptCard) {
+                        otherCard.classList.remove('open');
+                        const otherButton = otherCard.querySelector('.head');
+                        const otherPanel = document.getElementById(otherButton.getAttribute('aria-controls'));
+                        otherButton.setAttribute('aria-expanded', 'false');
+                        otherPanel.style.maxHeight = '0';
+                        if (resizeObserver) resizeObserver.unobserve(otherPanel);
+                    }
+                });
+            }
+
+            function openCard(card) {
+                if (!card) return;
+                const button = card.querySelector('.head');
+                const panel = document.getElementById(button.getAttribute('aria-controls'));
+                const isExpanded = button.getAttribute('aria-expanded') === 'true';
+                if (isExpanded) return;
+
+                closeAllExcept(card);
+                button.setAttribute('aria-expanded', 'true');
+                card.classList.add('open');
+                panel.style.maxHeight = panel.scrollHeight + 'px';
+                if (resizeObserver) resizeObserver.observe(panel);
+            }
+
+            function toggleAccordion(e) {
+                e.stopPropagation();
+                const button = this;
+                const card = button.closest('.card');
+                const panel = document.getElementById(button.getAttribute('aria-controls'));
+                const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+                if (isExpanded) {
+                    button.setAttribute('aria-expanded', 'false');
+                    card.classList.remove('open');
+                    panel.style.maxHeight = '0';
+                    if (resizeObserver) resizeObserver.unobserve(panel);
+                } else {
+                    openCard(card);
+                }
+            }
+
+            accordions.forEach(button => {
+                button.addEventListener('click', toggleAccordion);
+                button.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        toggleAccordion.call(this, e);
+                    }
+                });
+            });
+
+            document.querySelectorAll('a[href^="#"]').forEach(a => {
+                a.addEventListener('click', function(e) {
+                    const id = this.getAttribute('href').slice(1);
+                    if (!id) return;
+                    const targetCard = document.getElementById(id);
+                    if (targetCard && targetCard.classList.contains('card')) {
+                        e.preventDefault();
+                        openCard(targetCard);
+                        targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        history.pushState(null, '', '#' + id);
+                    }
+                });
+            });
+
+            if (location.hash) {
+                const id = location.hash.replace('#', '');
+                const targetCard = document.getElementById(id);
+                if (targetCard && targetCard.classList.contains('card')) {
+                    setTimeout(() => {
+                        openCard(targetCard);
+                        targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 0);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
